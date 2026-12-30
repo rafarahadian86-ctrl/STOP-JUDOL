@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4fbf7">
+<meta name="description" content="Catat perjalanan hari tanpa judi online.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Stop Judol</title>
+<style>
+:root{--bg:#f4fbf7;--card:#fff;--ink:#17352a;--muted:#6d8378;--green:#168653;--soft:#e8f6ee;--line:#dcebe2;--shadow:0 12px 35px #174b2b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;padding:22px 16px 36px}
+main{max-width:520px;margin:auto}.head{text-align:center;padding:18px 8px 22px}.logo{width:64px;height:64px;border-radius:22px;background:var(--soft);display:grid;place-items:center;font-size:32px;margin:0 auto 12px}.tag{font-size:11px;letter-spacing:2px;font-weight:850;color:var(--green)}h1{font-size:34px;margin:7px 0}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:14px}.count{text-align:center;padding:25px 8px 22px}.num{font-size:clamp(76px,20vw,110px);font-weight:850;letter-spacing:-5px;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}.unit{font-weight:750;font-size:17px;margin-top:6px}.since{font-size:12px;color:var(--muted);margin-top:10px}.quote{background:var(--soft);border-radius:16px;padding:15px;text-align:center;color:#24583d;line-height:1.5;font-size:14px;margin:4px 0 18px}
+label{display:block;font-size:13px;font-weight:750;margin:0 0 8px}input{width:100%;border:1px solid var(--line);border-radius:13px;padding:14px;font:inherit;color:var(--ink);background:#fbfefc;color-scheme:light}button{width:100%;border:0;border-radius:13px;padding:14px;font:inherit;font-weight:800;background:var(--green);color:#fff;margin-top:10px}button.alt{background:#edf5ef;color:#24583d}.hint{font-size:11px;line-height:1.5;color:var(--muted);margin:10px 0 0}
+.section-title{font-weight:800;margin:0 0 12px}.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mile{background:#f8fcf9;border:1px solid var(--line);border-radius:14px;padding:12px 5px;text-align:center}.mile b{display:block;font-size:18px;color:var(--green)}.mile span{font-size:11px;color:var(--muted)}
+.money{font-size:26px;font-weight:850;color:var(--green);margin:4px 0 0}.small{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px}.row>*{flex:1}.status{text-align:center;color:var(--green);font-size:12px;min-height:18px;margin-top:9px}.foot{text-align:center;font-size:11px;color:var(--muted);line-height:1.6;padding:8px 12px}
+</style>
+</head>
+<body>
+<main>
+<header class="head"><div class="logo">🌱</div><div class="tag">SATU HARI DEMI SATU HARI</div><h1>Stop Judol</h1><p class="sub">Jaga uangmu. Pulihkan kendalimu. Terus melangkah.</p></header>
+<section class="card">
+ <div class="count"><div class="num" id="days">—</div><div class="unit">hari tanpa judi online</div><div class="since" id="since">Pilih tanggal terakhir bermain untuk memulai hitungan.</div></div>
+ <div class="quote" id="quote">Kamu nggak harus menang besar. Cukup jangan kembali hari ini.</div>
+ <label for="start">Tanggal terakhir bermain judol</label><input id="start" type="date">
+ <button id="save">Simpan tanggal mulai</button><button class="alt" id="edit">Muat tanggal tersimpan</button>
+ <p class="hint">Hitungan dihitung dari tanggal setelah hari terakhir bermain. Data disimpan di perangkat ini.</p><div class="status" id="status"></div>
+</section>
+<section class="card"><p class="section-title">Pencapaian perjalanan</p><div class="milestones"><div class="mile"><b id="m7">○</b><span>7 hari</span></div><div class="mile"><b id="m30">○</b><span>30 hari</span></div><div class="mile"><b id="m90">○</b><span>90 hari</span></div></div></section>
+<section class="card"><p class="section-title">Uang yang berhasil dijaga</p><p class="small">Masukkan perkiraan uang yang biasanya kamu habiskan untuk judol per hari.</p><label for="amount">Perkiraan pengeluaran per hari (Rp)</label><input id="amount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 50000"><p class="money" id="savedMoney">Rp0</p><p class="small">Estimasi uang yang tidak kamu gunakan untuk judol.</p></section>
+<p class="foot">Kalau dorongan bermain muncul, coba tunda 15 menit, jauhi akses deposit, dan hubungi orang yang kamu percaya. Kalau sempat kambuh, kamu tetap bisa memulai lagi.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const iso=d=>{const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)};
+const msgs=['Kamu nggak harus menang besar. Cukup jangan kembali hari ini.','Uang yang tidak kamu depositkan adalah uang yang berhasil kamu jaga.','Kalau dorongan datang, tunda 15 menit dan alihkan perhatian.','Progres bukan soal sempurna. Progres adalah memilih berhenti lagi.'];
+function render(){
+ const saved=localStorage.getItem('sj-date'), start=saved?new Date(saved+'T00:00:00'):null;
+ if(!start||isNaN(start)){ $('days').textContent='—';$('since').textContent='Pilih tanggal terakhir bermain untuk memulai hitungan.';['m7','m30','m90'].forEach(x=>$(x).textContent='○');$('savedMoney').textContent='Rp0';return; }
+ const diff=Math.max(0,Math.floor((today()-start)/86400000));
+ $('days').textContent=diff.toLocaleString('id-ID');$('since').textContent='Tanggal terakhir bermain: '+start.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ $('quote').textContent=msgs[diff%msgs.length];$('m7').textContent=diff>=7?'✓':'○';$('m30').textContent=diff>=30?'✓':'○';$('m90').textContent=diff>=90?'✓':'○';
+ const per=Number(localStorage.getItem('sj-amount')||0);$('savedMoney').textContent=(per*diff).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0});
+}
+$('save').onclick=()=>{const v=$('start').value;if(!v){$('status').textContent='Pilih tanggal terlebih dahulu.';return}if(new Date(v+'T00:00:00')>today()){$('status').textContent='Tanggal tidak boleh di masa depan.';return}localStorage.setItem('sj-date',v);$('status').textContent='Tanggal berhasil disimpan.';render()};
+$('edit').onclick=()=>{$('start').value=localStorage.getItem('sj-date')||'';$('start').focus()};
+$('amount').value=localStorage.getItem('sj-amount')||'';$('amount').onchange=()=>{localStorage.setItem('sj-amount',String(Math.max(0,Number($('amount').value)||0)));render()};
+$('start').value=localStorage.getItem('sj-date')||iso(today());render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
